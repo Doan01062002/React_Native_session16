@@ -1,29 +1,35 @@
+import { createPosition } from "@/apis/position.api";
+import { useAppDispatch } from "@/hooks/useRedux";
 import { useRouter } from "expo-router";
 import React from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import PositionForm from "../../../components/PositionForm";
-import { usePositions } from "../../../hooks/usePositions";
 import { Position } from "../../../types";
 
 export default function AddPositionScreen() {
   const router = useRouter();
-  const { addPosition } = usePositions();
+  const dispatch = useAppDispatch();
 
   const handleAddPosition = async (
     data: Omit<Position, "id" | "createdAt">
   ) => {
-    await addPosition(data);
-    if (router.canGoBack()) {
-      router.back();
+    try {
+      await dispatch(
+        createPosition({
+          positionName: data.positionName,
+          description: data.description,
+          positionStatus: data.positionStatus,
+        })
+      );
+      if (router.canGoBack()) router.back();
+    } catch (e) {
+      console.error("Create position failed", e);
     }
   };
 
   return (
     <ScrollView style={styles.container} keyboardShouldPersistTaps="handled">
-      <PositionForm
-        onSubmit={handleAddPosition}
-        submitButtonText="Thêm vị trí"
-      />
+      <PositionForm onSubmit={handleAddPosition} submitButtonText="Thêm vị trí" />
     </ScrollView>
   );
 }

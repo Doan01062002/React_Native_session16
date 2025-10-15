@@ -4,14 +4,14 @@ import { Ionicons } from "@expo/vector-icons";
 import { Stack, useRouter } from "expo-router";
 import React, { useEffect } from "react";
 import {
-  ActivityIndicator,
-  Alert,
-  FlatList,
-  StyleSheet,
-  Switch,
-  Text,
-  TouchableOpacity,
-  View,
+    ActivityIndicator,
+    Alert,
+    FlatList,
+    StyleSheet,
+    Switch,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { usePositions } from "../../../hooks/usePositions";
 import { Position } from "../../../types";
@@ -34,6 +34,8 @@ export default function PositionListScreen() {
     refreshPositions,
     togglePositionStatus,
   } = usePositions();
+
+  
 
   const handleDeletePress = (id: number) => {
     Alert.alert("Xóa vị trí", "Bạn có chắc chắn muốn xóa vị trí này?", [

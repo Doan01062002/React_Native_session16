@@ -1,36 +1,39 @@
+import { getPositionByIdApi } from "@/apis/position.api";
+import { useAppDispatch, useAppSelector } from "@/hooks/useRedux";
 import { useLocalSearchParams } from "expo-router";
-import React from "react";
+import React, { useEffect } from "react";
 import {
-  ActivityIndicator,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    ActivityIndicator,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
-import { usePositions } from "../../../hooks/usePositions";
 
 export default function PositionDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  // Chuyển đổi id từ string sang number
   const positionId = Number(id);
-  const { getPositionById, loading } = usePositions();
+  const dispatch = useAppDispatch();
 
-  const position = getPositionById(positionId);
+  const { current, currentStatus } = useAppSelector((s) => s.position as any);
 
-  if (loading) return <ActivityIndicator size="large" />;
-  if (!position)
-    return <Text style={styles.errorText}>Không tìm thấy vị trí.</Text>;
+  useEffect(() => {
+    if (!Number.isNaN(positionId)) dispatch(getPositionByIdApi(positionId));
+  }, [dispatch, positionId]);
 
-  const isActive = position.positionStatus === "ACTIVE";
+  if (currentStatus === "PENDING") return <ActivityIndicator size="large" />;
+  if (!current) return <Text style={styles.errorText}>Không tìm thấy vị trí.</Text>;
+
+  const isActive = current.positionStatus === "ACTIVE";
 
   return (
     <ScrollView style={styles.container}>
       <View style={styles.card}>
         <Text style={styles.label}>Tên vị trí</Text>
-        <Text style={styles.valueName}>{position.positionName}</Text>
+        <Text style={styles.valueName}>{current.positionName}</Text>
 
         <Text style={styles.label}>Mô tả</Text>
-        <Text style={styles.valueDescription}>{position.description}</Text>
+        <Text style={styles.valueDescription}>{current.description}</Text>
 
         <Text style={styles.label}>Trạng thái</Text>
         <Text

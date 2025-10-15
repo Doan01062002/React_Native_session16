@@ -12,3 +12,19 @@ export const getAllPosition = createAsyncThunk(
     return response.data;
   }
 );
+
+export const getPositionByIdApi = createAsyncThunk(
+  "position/getPositionById",
+  async (id: number) => {
+    const response = await axiosInstance.get(`positions/${id}`);
+    return response.data;
+  }
+);
+
+export const createPosition = createAsyncThunk(
+  "position/createPosition",
+  async (payload: { positionName: string; description: string; positionStatus: string }) => {
+    const response = await axiosInstance.post(`positions`, payload);
+    return response.data;
+  }
+);
